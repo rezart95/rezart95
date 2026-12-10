@@ -12,7 +12,7 @@ Writes assets/banner.svg and assets/dock/<id>.svg in the repo root.
   (edit ORBITS). Satellites are evenly spaced, move at a constant angular
   rate and grow/brighten on the near half of their orbit.
 - Dock: dark tiles joined under the banner. The label tile is 16% wide and
-  each app tile 14%, so label + 6 apps = the banner width. Adding or
+  each app tile 12%, so label + 7 apps = the banner width. Adding or
   removing an app means changing those percentages in README.md (and the
   tile widths LW/AW here) so the row still sums to 100%.
 - prefers-reduced-motion: motion hidden, a static frame with the same
@@ -224,9 +224,10 @@ lab = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{LW}" height="{TH}" view
        + f'<path d="M36 100H140" stroke="{DIM}" stroke-opacity=".8"/><circle cx="142" cy="100" r="2.4" fill="{PANEL}" stroke="{SUB}"/></svg>')
 open(f'{REPO}/assets/dock/my-work.svg', 'w', encoding='utf8').write(lab)
 
-PROJECTS = [('footbolski', 'Footbolski'), ('miredhelire', 'MiredheLire'), ('fashionpricing', 'FashionPricing'),
-            ('fiscal-manager', 'Fiscal Manager'), ('legalhub', 'LegalHub'), ('thesis', 'ML Thesis')]
-AW, IS = 140, 64
+PROJECTS = [('miredhelire', 'MiredheLire'), ('fashionpricing', 'FashionPricing'), ('legalhub', 'LegalHub'),
+            ('footbolski', 'Footbolski'), ('fiscal-manager', 'Fiscal Manager'), ('statement-lens', 'Statement Lens'),
+            ('fbgc', 'FBGC')]
+AW, IS = 120, 64
 for k, (pid, name) in enumerate(PROJECTS):
     im = Image.open(f'{ICONS}/{pid}.png').convert('RGBA').resize((160, 160), Image.LANCZOS)
     buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True)
@@ -238,6 +239,6 @@ for k, (pid, name) in enumerate(PROJECTS):
          + f'<defs><clipPath id="c"><rect x="{x0}" y="{y0}" width="{IS}" height="{IS}" rx="15"/></clipPath></defs>'
          + f'<image href="data:image/png;base64,{data}" x="{x0}" y="{y0}" width="{IS}" height="{IS}" clip-path="url(#c)" preserveAspectRatio="xMidYMid slice"/>'
          + f'<rect x="{x0 + .5}" y="{y0 + .5}" width="{IS - 1}" height="{IS - 1}" rx="14.5" fill="none" stroke="rgba(230,237,243,.16)"/>'
-         + f'<text x="{AW/2}" y="132" class="k" font-size="15" text-anchor="middle" fill="#E6EDF3">{name}</text></svg>')
+         + f'<text x="{AW/2}" y="132" class="k" font-size="13" text-anchor="middle" fill="#E6EDF3">{name}</text></svg>')
     open(f'{REPO}/assets/dock/{pid}.svg', 'w', encoding='utf8').write(t)
 print('dock done')
