@@ -20,7 +20,7 @@ Common edits, all in `generate.py`:
 
 Icon sources: each app's own PWA icon (Footbolski, MiredheLire, FashionPricing
 `icon-512.png`; LegalHub `apple-touch-icon.png`; Fiscal Manager rendered from its
-`maskable-icon.svg`; Statement Lens rendered from its lens mark; FBGC rendered from
-its `web/public/favicon.svg` on the site's page colour `#eef0f1`).
+`maskable-icon.svg`; Statement Lens rendered from its lens mark; FBGC copied from
+its `web/public/icon-maskable-512.png`).
 
 Fonts: Geist and Geist Mono, SIL Open Font License 1.1 (`fonts/OFL.txt`).
